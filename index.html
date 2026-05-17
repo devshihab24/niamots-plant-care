@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PlantCare</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- DaisyUI -->
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet" type="text/css" />
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    .hero-bg {
+      background: linear-gradient(to right, rgba(0,0,0,0.7), rgba(0,0,0,0.4)),
+      url(../assets/banner.avif);
+      background-size: cover;
+      background-position: center;
+    }
+
+    .glass-card {
+      backdrop-filter: blur(10px);
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+  </style>
+</head>
+<body class="bg-base-100 text-base-content">
+
+  <!-- Navbar -->
+  <div class="navbar bg-base-100 shadow-md sticky top-0 z-50 px-5 lg:px-10">
+    <div class="flex-1">
+      <a class="text-3xl font-bold text-success">🌿 PlantCare</a>
+    </div>
+
+    <div class="hidden lg:flex items-center gap-4">
+      <label class="swap swap-rotate">
+        <input type="checkbox" id="theme-toggle" />
+
+        <svg
+          class="swap-off h-8 w-8 fill-current text-warning"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24">
+          <path d="M5.64 17.66L4.22 19.07L2.81 17.66L4.22 16.24L5.64 17.66ZM11 22H13V19H11V22ZM18.36 17.66L19.78 19.07L21.19 17.66L19.78 16.24L18.36 17.66ZM20 11V13H23V11H20ZM12 6A6 6 0 1 0 12 18A6 6 0 0 0 12 6ZM12 16A4 4 0 1 1 12 8A4 4 0 0 1 12 16ZM12 2H11V5H13V2H12ZM4 11V13H1V11H4ZM19.78 4.22L18.36 5.64L19.78 7.05L21.19 5.64L19.78 4.22ZM4.22 4.22L2.81 5.64L4.22 7.05L5.64 5.64L4.22 4.22Z" />
+        </svg>
+
+        <svg
+          class="swap-on h-8 w-8 fill-current text-info"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24">
+          <path d="M21.64 13A1 1 0 0 0 20.31 11.36A8 8 0 0 1 12.64 3.69A1 1 0 0 0 11 2.36A10 10 0 1 0 21.64 13Z" />
+        </svg>
+      </label>
+
+      <ul class="menu menu-horizontal px-1 text-lg font-medium">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="add-plants.html">Add Plants</a></li>
+        <li><a href="all-plants.html">All Plants</a></li>
+        <li><a href="#plants">Plants</a></li>
+        <li><a href="#tips">Tips</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="lg:hidden dropdown dropdown-end">
+      <div tabindex="0" role="button" class="btn btn-ghost">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h8m-8 6h16" />
+        </svg>
+      </div>
+
+      <ul tabindex="0" class="menu menu-sm dropdown-content bg-base-100 rounded-box z-[1] mt-3 w-52 p-2 shadow">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="add-plants.html">Add Plants</a></li>
+        <li><a href="all-plants.html">All Plants</a></li>
+        <li><a href="#plants">Plants</a></li>
+        <li><a href="#tips">Tips</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero min-h-screen hero-bg">
+    <div class="hero-content text-center text-white">
+      <div class="max-w-3xl">
+        <h1 class="text-5xl lg:text-7xl font-bold leading-tight">
+          Take Care of Your Plants 🌱
+        </h1>
+        <p class="py-6 text-lg text-gray-200">
+          Discover beautiful indoor plants, gardening tips, and expert care guides to keep your green friends healthy and happy.
+        </p>
+
+        <div class="flex flex-col sm:flex-row justify-center gap-4">
+          <button class="btn btn-success btn-lg text-white">Explore Plants</button>
+          <button class="btn btn-outline btn-lg text-white border-white hover:bg-white hover:text-black">
+            Learn More
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="py-20 px-5 lg:px-16 bg-base-200">
+    <div class="text-center mb-14">
+      <h2 class="text-4xl font-bold">Our Services</h2>
+      <p class="mt-3 text-gray-500 max-w-2xl mx-auto">
+        We help plant lovers build healthy and beautiful indoor gardens.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+      <div class="card bg-base-100 shadow-xl hover:scale-105 transition duration-300">
+        <div class="card-body items-center text-center">
+          <div class="text-5xl">🪴</div>
+          <h2 class="card-title">Plant Care</h2>
+          <p>Professional plant maintenance and care support for your home.</p>
+        </div>
+      </div>
+
+      <div class="card bg-base-100 shadow-xl hover:scale-105 transition duration-300">
+        <div class="card-body items-center text-center">
+          <div class="text-5xl">💧</div>
+          <h2 class="card-title">Water Guide</h2>
+          <p>Learn the perfect watering schedule for different plant species.</p>
+        </div>
+      </div>
+
+      <div class="card bg-base-100 shadow-xl hover:scale-105 transition duration-300">
+        <div class="card-body items-center text-center">
+          <div class="text-5xl">☀️</div>
+          <h2 class="card-title">Sunlight Tips</h2>
+          <p>Understand the sunlight needs of indoor and outdoor plants.</p>
+        </div>
+      </div>
+
+      <div class="card bg-base-100 shadow-xl hover:scale-105 transition duration-300">
+        <div class="card-body items-center text-center">
+          <div class="text-5xl">🌿</div>
+          <h2 class="card-title">Garden Design</h2>
+          <p>Create aesthetic green spaces with expert garden design ideas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular Plants -->
+  <section id="plants" class="py-20 px-5 lg:px-16 bg-[#111827]">
+    <div class="text-center mb-14">
+      <h2 class="text-5xl lg:text-6xl font-black text-success uppercase tracking-wider">
+        Explore Plants
+      </h2>
+      <p class="mt-4 text-gray-400 text-lg">
+        Discover beautiful flowers and easy care plants.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10 max-w-7xl mx-auto">
+
+      <!-- Card 1 -->
+      <div class="rounded-2xl overflow-hidden bg-[#0f172a] border border-gray-700 shadow-[0_0_25px_rgba(255,255,255,0.15)] hover:scale-105 transition duration-300">
+        <figure class="overflow-hidden">
+          <img
+            src="assct/Sunflower.jfif"
+            alt="Hibiscus"
+            class="h-72 w-full object-cover hover:scale-110 transition duration-500"
+          />
+        </figure>
+
+        <div class="p-6 space-y-4">
+          <h2 class="text-3xl font-bold text-white">Sunflower 🌺</h2>
+
+          <div class="flex flex-wrap gap-3">
+            <span class="badge badge-info badge-outline px-4 py-4 text-sm">
+              Category : Sunflower
+            </span>
+
+            <span class="badge badge-success badge-outline px-4 py-4 text-sm">
+              Care-Level : Easy
+            </span>
+          </div>
+
+          <div>
+            <span class="badge badge-warning badge-outline px-5 py-5 text-sm font-medium">
+              Watering : Twice a Week
+            </span>
+          </div>
+
+          <button class="btn btn-success w-full text-lg text-white rounded-xl">
+            View More Details
+          </button>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="rounded-2xl overflow-hidden bg-[#0f172a] border border-gray-700 shadow-[0_0_25px_rgba(255,255,255,0.15)] hover:scale-105 transition duration-300">
+        <figure class="overflow-hidden">
+          <img
+            src="assct/Hibiscus.jfif"
+            alt="Hibiscus"
+            class="h-72 w-full object-cover hover:scale-110 transition duration-500"
+          />
+        </figure>
+
+        <div class="p-6 space-y-4">
+          <h2 class="text-3xl font-bold text-white">Hibiscus 🌺</h2>
+
+          <div class="flex flex-wrap gap-3">
+            <span class="badge badge-info badge-outline px-4 py-4 text-sm">
+              Category : Hibiscus
+            </span>
+
+            <span class="badge badge-success badge-outline px-4 py-4 text-sm">
+              Care-Level : Easy
+            </span>
+          </div>
+
+          <div>
+            <span class="badge badge-warning badge-outline px-5 py-5 text-sm font-medium">
+              Watering : Twice a Week
+            </span>
+          </div>
+
+          <button class="btn btn-success w-full text-lg text-white rounded-xl">
+            View More Details
+          </button>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="rounded-2xl overflow-hidden bg-[#0f172a] border border-gray-700 shadow-[0_0_25px_rgba(255,255,255,0.15)] hover:scale-105 transition duration-300">
+        <figure class="overflow-hidden">
+          <img
+            src="https://images.unsplash.com/photo-1512428813834-c702c7702b78?q=80&w=1200&auto=format&fit=crop"
+            alt="Rose"
+            class="h-72 w-full object-cover hover:scale-110 transition duration-500"
+          />
+        </figure>
+
+        <div class="p-6 space-y-4">
+          <h2 class="text-3xl font-bold text-white">Rose 🌹</h2>
+
+          <div class="flex flex-wrap gap-3">
+            <span class="badge badge-info badge-outline px-4 py-4 text-sm">
+              Category : Rose
+            </span>
+
+            <span class="badge badge-success badge-outline px-4 py-4 text-sm">
+              Care-Level : Easy
+            </span>
+          </div>
+
+          <div>
+            <span class="badge badge-warning badge-outline px-5 py-5 text-sm font-medium">
+              Watering : Every 2 Days
+            </span>
+          </div>
+
+          <button class="btn btn-success w-full text-lg text-white rounded-xl">
+            View More Details
+          </button>
+        </div>
+      </div>
+
+          <!-- Card 4 -->
+      <div class="rounded-2xl overflow-hidden bg-[#0f172a] border border-gray-700 shadow-[0_0_25px_rgba(255,255,255,0.15)] hover:scale-105 transition duration-300">
+        <figure class="overflow-hidden">
+          <img
+            src="https://images.unsplash.com/photo-1463936575829-25148e1db1b8?q=80&w=1200&auto=format&fit=crop"
+            alt="Lavender"
+            class="h-72 w-full object-cover hover:scale-110 transition duration-500"
+          />
+        </figure>
+
+        <div class="p-6 space-y-4">
+          <h2 class="text-3xl font-bold text-white">Lavender 💜</h2>
+
+          <div class="flex flex-wrap gap-3">
+            <span class="badge badge-info badge-outline px-4 py-4 text-sm">
+              Category : Lavender
+            </span>
+
+            <span class="badge badge-success badge-outline px-4 py-4 text-sm">
+              Care-Level : Medium
+            </span>
+          </div>
+
+          <div>
+            <span class="badge badge-warning badge-outline px-5 py-5 text-sm font-medium">
+              Watering : 3 Times Weekly
+            </span>
+          </div>
+
+          <button class="btn btn-success w-full text-lg text-white rounded-xl">
+            View More Details
+          </button>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="rounded-2xl overflow-hidden bg-[#0f172a] border border-gray-700 shadow-[0_0_25px_rgba(255,255,255,0.15)] hover:scale-105 transition duration-300">
+        <figure class="overflow-hidden">
+          <img
+            src="https://images.unsplash.com/photo-1509423350716-97f2360af9e4?q=80&w=1200&auto=format&fit=crop"
+            alt="Orchid"
+            class="h-72 w-full object-cover hover:scale-110 transition duration-500"
+          />
+        </figure>
+
+        <div class="p-6 space-y-4">
+          <h2 class="text-3xl font-bold text-white">Orchid 🌸</h2>
+
+          <div class="flex flex-wrap gap-3">
+            <span class="badge badge-info badge-outline px-4 py-4 text-sm">
+              Category : Orchid
+            </span>
+
+            <span class="badge badge-success badge-outline px-4 py-4 text-sm">
+              Care-Level : Hard
+            </span>
+          </div>
+
+          <div>
+            <span class="badge badge-warning badge-outline px-5 py-5 text-sm font-medium">
+              Watering : Weekly
+            </span>
+          </div>
+
+          <button class="btn btn-success w-full text-lg text-white rounded-xl">
+            View More Details
+          </button>
+        </div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="rounded-2xl overflow-hidden bg-[#0f172a] border border-gray-700 shadow-[0_0_25px_rgba(255,255,255,0.15)] hover:scale-105 transition duration-300">
+        <figure class="overflow-hidden">
+          <img
+            src="https://images.unsplash.com/photo-1459156212016-c812468e2115?q=80&w=1200&auto=format&fit=crop"
+            alt="Tulip"
+            class="h-72 w-full object-cover hover:scale-110 transition duration-500"
+          />
+        </figure>
+
+        <div class="p-6 space-y-4">
+          <h2 class="text-3xl font-bold text-white">Tulip 🌷</h2>
+
+          <div class="flex flex-wrap gap-3">
+            <span class="badge badge-info badge-outline px-4 py-4 text-sm">
+              Category : Tulip
+            </span>
+
+            <span class="badge badge-success badge-outline px-4 py-4 text-sm">
+              Care-Level : Easy
+            </span>
+          </div>
+
+          <div>
+            <span class="badge badge-warning badge-outline px-5 py-5 text-sm font-medium">
+              Watering : Every 3 Days
+            </span>
+          </div>
+
+          <button class="btn btn-success w-full text-lg text-white rounded-xl">
+            View More Details
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Plant Care Features -->
+  <section class="py-24 px-5 lg:px-16 bg-[#111827]">
+    <div class="max-w-7xl mx-auto">
+
+      <div class="text-center mb-16">
+        <h2 class="text-5xl lg:text-6xl font-black text-success uppercase tracking-wider">
+          Plant Care Features
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <div class="bg-[#e9edf3] rounded-xl p-10 text-center shadow-xl hover:-translate-y-2 transition duration-300">
+          <div class="text-6xl mb-6">🪴</div>
+          <h3 class="text-3xl font-bold text-success mb-4 uppercase">Plant Identification</h3>
+          <p class="text-gray-700 leading-8">
+            Identify plants easily using smart technology and get detailed care instructions instantly.
+          </p>
+        </div>
+
+        <div class="bg-[#f5f0df] rounded-xl p-10 text-center shadow-xl hover:-translate-y-2 transition duration-300">
+          <div class="text-6xl mb-6">🌿</div>
+          <h3 class="text-3xl font-bold text-success mb-4 uppercase">Symptom Checker</h3>
+          <p class="text-gray-700 leading-8">
+            Detect plant diseases and health problems with our intelligent symptom checking system.
+          </p>
+        </div>
+
+        <div class="bg-[#f7dfe3] rounded-xl p-10 text-center shadow-xl hover:-translate-y-2 transition duration-300">
+          <div class="text-6xl mb-6">🤝</div>
+          <h3 class="text-3xl font-bold text-success mb-4 uppercase">Plant Care Guides</h3>
+          <p class="text-gray-700 leading-8">
+            Explore detailed guides about watering, sunlight, fertilizers, and plant maintenance.
+          </p>
+        </div>
+
+        <div class="bg-[#edf1f7] rounded-xl p-10 text-center shadow-xl hover:-translate-y-2 transition duration-300">
+          <div class="text-6xl mb-6">🧮</div>
+          <h3 class="text-3xl font-bold text-success mb-4 uppercase">Calculators</h3>
+          <p class="text-gray-700 leading-8">
+            Calculate soil, water, sunlight, and fertilizer requirements for healthy plant growth.
+          </p>
+        </div>
+
+        <div class="bg-[#f6f0b7] rounded-xl p-10 text-center shadow-xl hover:-translate-y-2 transition duration-300">
+          <div class="text-6xl mb-6">🔔</div>
+          <h3 class="text-3xl font-bold text-success mb-4 uppercase">Plant Reminders</h3>
+          <p class="text-gray-700 leading-8">
+            Get watering and fertilizing reminders to keep your plants fresh and healthy.
+          </p>
+        </div>
+
+        <div class="bg-[#efe6fa] rounded-xl p-10 text-center shadow-xl hover:-translate-y-2 transition duration-300">
+          <div class="text-6xl mb-6">👩‍⚕️</div>
+          <h3 class="text-3xl font-bold text-success mb-4 uppercase">Expert Advice</h3>
+          <p class="text-gray-700 leading-8">
+            Receive gardening tips and expert support for solving any plant care issues.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Plant Care Tips -->
+  <section id="tips" class="py-20 bg-success text-white px-5 lg:px-16">
+    <div class="grid lg:grid-cols-2 gap-10 items-center">
+
+      <div>
+        <h2 class="text-4xl font-bold mb-6">Daily Plant Care Tips 🌿</h2>
+
+        <div class="space-y-5">
+          <div class="glass-card rounded-2xl p-5">
+            <h3 class="text-xl font-semibold mb-2">💧 Water Properly</h3>
+            <p>Do not overwater your plants. Check soil moisture before watering.</p>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5">
+            <h3 class="text-xl font-semibold mb-2">☀️ Give Enough Light</h3>
+            <p>Different plants need different amounts of sunlight exposure.</p>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5">
+            <h3 class="text-xl font-semibold mb-2">🍃 Clean Leaves</h3>
+            <p>Wipe leaves regularly to remove dust and help photosynthesis.</p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <img
+          src="https://images.unsplash.com/photo-1484154218962-a197022b5858?q=80&w=1400&auto=format&fit=crop"
+          alt="Plant Care"
+          class="rounded-3xl shadow-2xl"
+        />
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="py-20 px-5 lg:px-16 bg-base-200">
+    <div class="text-center mb-14">
+      <h2 class="text-4xl font-bold">What People Say</h2>
+      <p class="mt-3 text-gray-500">Trusted by plant lovers worldwide.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+      <div class="card bg-base-100 shadow-lg">
+        <div class="card-body">
+          <div class="rating mb-3">
+            ⭐⭐⭐⭐⭐
+          </div>
+          <p>
+            “PlantCare helped me understand how to keep my indoor plants alive and healthy.”
+          </p>
+          <div class="mt-4 font-semibold">— Sarah</div>
+        </div>
+      </div>
+
+      <div class="card bg-base-100 shadow-lg">
+        <div class="card-body">
+          <div class="rating mb-3">
+            ⭐⭐⭐⭐⭐
+          </div>
+          <p>
+            “Amazing design ideas and simple plant care instructions for beginners.”
+          </p>
+          <div class="mt-4 font-semibold">— David</div>
+        </div>
+      </div>
+
+      <div class="card bg-base-100 shadow-lg">
+        <div class="card-body">
+          <div class="rating mb-3">
+            ⭐⭐⭐⭐⭐
+          </div>
+          <p>
+            “The best website for plant lovers. Very modern and beautiful UI.”
+          </p>
+          <div class="mt-4 font-semibold">— Emily</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-20 px-5 lg:px-16">
+    <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-10 items-center">
+
+      <div>
+        <h2 class="text-4xl font-bold mb-4">Contact Us</h2>
+        <p class="text-gray-500 mb-6">
+          Have questions about plants or gardening? Send us a message.
+        </p>
+
+        <div class="space-y-4">
+          <div class="flex items-center gap-4">
+            <div class="btn btn-circle btn-success text-white">📞</div>
+            <p>+880 1234-567890</p>
+          </div>
+
+          <div class="flex items-center gap-4">
+            <div class="btn btn-circle btn-success text-white">📧</div>
+            <p>support@plantcare.com</p>
+          </div>
+
+          <div class="flex items-center gap-4">
+            <div class="btn btn-circle btn-success text-white">📍</div>
+            <p>Rajshahi, Bangladesh</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card bg-base-200 shadow-2xl">
+        <div class="card-body">
+          <div class="form-control">
+            <label class="label">
+              <span class="label-text">Name</span>
+            </label>
+            <input type="text" placeholder="Your Name" class="input input-bordered" />
+          </div>
+
+          <div class="form-control mt-4">
+            <label class="label">
+              <span class="label-text">Email</span>
+            </label>
+            <input type="email" placeholder="Your Email" class="input input-bordered" />
+          </div>
+
+          <div class="form-control mt-4">
+            <label class="label">
+              <span class="label-text">Message</span>
+            </label>
+            <textarea class="textarea textarea-bordered h-32" placeholder="Write your message"></textarea>
+          </div>
+
+          <button class="btn btn-success mt-6">Send Message</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="py-20 bg-base-300 px-5 lg:px-16">
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="text-4xl font-bold mb-4">Subscribe Newsletter</h2>
+      <p class="text-gray-600 mb-8">
+        Get weekly plant care tips and updates directly in your inbox.
+      </p>
+
+      <div class="join w-full max-w-2xl mx-auto">
+        <input class="input input-bordered join-item w-full" placeholder="Enter your email" />
+        <button class="btn btn-success join-item">Subscribe</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer footer-center p-10 bg-neutral text-neutral-content">
+    <aside>
+      <p class="font-bold text-2xl">🌿 PlantCare</p>
+      <p>
+        Helping people grow greener homes and healthier plants.
+      </p>
+      <p>Copyright © 2026 - All rights reserved</p>
+    </aside>
+
+    <nav>
+      <div class="grid grid-flow-col gap-4 text-2xl">
+        <a>🌐</a>
+        <a>📘</a>
+        <a>📷</a>
+        <a>▶️</a>
+      </div>
+    </nav>
+  </footer>
+
+  <script>
+    const themeToggle = document.getElementById('theme-toggle');
+
+    themeToggle.addEventListener('change', function () {
+      if (this.checked) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    });
+  </script>
+</body>
+</html>

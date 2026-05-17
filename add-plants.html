@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add Plants</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet" type="text/css" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-[#111827] min-h-screen text-white">
+
+  <div class="navbar bg-[#0f172a] px-6 lg:px-12 shadow-lg border-b border-gray-700">
+    <div class="flex-1">
+      <a href="index.html" class="text-3xl font-bold text-success">
+        🌿 PlantCare
+      </a>
+    </div>
+
+    <div>
+      <a href="index.html" class="btn btn-success rounded-xl text-white">
+        Back To Home
+      </a>
+    </div>
+  </div>
+<!-- Add Plants Form Section -->
+<section id="add-plants" class="py-24 px-5 lg:px-16 bg-[#111827]">
+    <div class="max-w-5xl mx-auto">
+
+      <div class="text-center mb-14">
+        <h2 class="text-5xl lg:text-6xl font-black text-success uppercase tracking-wider">
+          Add Plants
+        </h2>
+        <p class="mt-4 text-gray-400 text-xl">
+          You can add plants here and monitor them.
+        </p>
+      </div>
+
+      <div class="bg-[#0f172a] border border-gray-700 rounded-3xl p-8 lg:p-12 shadow-[0_0_30px_rgba(255,255,255,0.12)]">
+
+        <form class="grid md:grid-cols-2 gap-6">
+
+          <div class="form-control">
+            <label class="label">
+              <span class="label-text text-white font-semibold">Username</span>
+            </label>
+            <input type="text" placeholder="Username" class="input input-bordered bg-[#111827] border-gray-600 text-white focus:border-success" />
+          </div>
+
+          <div class="form-control">
+            <label class="label">
+              <span class="label-text text-white font-semibold">Email</span>
+            </label>
+            <input type="email" placeholder="mail@site.com" class="input input-bordered bg-[#111827] border-gray-600 text-white focus:border-success" />
+          </div>
+
+          <div class="form-control">
+            <label class="label">
+              <span class="label-text text-white font-semibold">Enter Plant Name</span>
+            </label>
+            <input type="text" placeholder="Plant Name" class="input input-bordered bg-[#111827] border-gray-600 text-white focus:border-success" />
+          </div>
+
+          <div class="form-control">
+            <label class="label">
+              <span class="label-text text-white font-semibold">Category</span>
+            </label>
+            <select class="select select-bordered bg-[#111827] border-gray-600 text-white focus:border-success">
+              <option disabled selected>Please select Category</option>
+              <option>Flower</option>
+              <option>Indoor</option>
+              <option>Outdoor</option>
+              <option>Cactus</option>
+            </select>
+          </div>
+
+          <div class="form-control">
+            <label class="label">
+              <span class="label-text text-white font-semibold">Care Level</span>
+            </label>
+            <select class="select select-bordered bg-[#111827] border-gray-600 text-white focus:border-success">
+              <option disabled selected>Please select Care Level</option>
+              <option>Easy</option>
+              <option>Moderate</option>
+              <option>Hard</option>
+            </select>
+          </div>
+
+          <div class="form-control">
+            <label class="label">
+              <span class="label-text text-white font-semibold">Watering Frequency</span>
+            </label>
+            <select class="select select-bordered bg-[#111827] border-gray-600 text-white focus:border-success">
+              <option disabled selected>Please select Watering Frequency</option>
+              <option>Daily</option>
+              <option>Every 2 Days</option>
+              <option>Weekly</option>
+            </select>
+          </div>
+
+          <div class="form-control">
+            <label class="label">
+              <span class="label-text text-white font-semibold">Last Watered Date</span>
+            </label>
+            <input type="date" class="input input-bordered bg-[#111827] border-gray-600 text-white focus:border-success" />
+          </div>
+
+          <div class="form-control">
+            <label class="label">
+              <span class="label-text text-white font-semibold">Next Watering Date</span>
+            </label>
+            <input type="date" class="input input-bordered bg-[#111827] border-gray-600 text-white focus:border-success" />
+          </div>
+
+          <div class="form-control">
+            <label class="label">
+              <span class="label-text text-white font-semibold">Health Status</span>
+            </label>
+            <select class="select select-bordered bg-[#111827] border-gray-600 text-white focus:border-success">
+              <option disabled selected>Please select Health Status</option>
+              <option>Healthy</option>
+              <option>Needs Care</option>
+              <option>Dry</option>
+            </select>
+          </div>
+
+          <div class="form-control">
+            <label class="label">
+              <span class="label-text text-white font-semibold">Image URL</span>
+            </label>
+            <input type="url" placeholder="https://" class="input input-bordered bg-[#111827] border-gray-600 text-white focus:border-success" />
+          </div>
+
+          <div class="form-control md:col-span-2">
+            <label class="label">
+              <span class="label-text text-white font-semibold">Description</span>
+            </label>
+            <textarea class="textarea textarea-bordered h-36 bg-[#111827] border-gray-600 text-white focus:border-success" placeholder="Description about your plant"></textarea>
+          </div>
+
+          <div class="md:col-span-2">
+            <button class="btn btn-success w-full text-lg text-white rounded-xl">
+              <a href="all-plants.html">Submit</a>
+            </button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </section>
+
+    <!-- Footer -->
+  <footer class="footer footer-center p-10 bg-neutral text-neutral-content">
+    <aside>
+      <p class="font-bold text-2xl">🌿 PlantCare</p>
+      <p>
+        Helping people grow greener homes and healthier plants.
+      </p>
+      <p>Copyright © 2026 - All rights reserved</p>
+    </aside>
+
+    <nav>
+      <div class="grid grid-flow-col gap-4 text-2xl">
+        <a>🌐</a>
+        <a>📘</a>
+        <a>📷</a>
+        <a>▶️</a>
+      </div>
+    </nav>
+  </footer>
+
+  </body>
+</html>
